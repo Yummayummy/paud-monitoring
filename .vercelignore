@@ -1,0 +1,7 @@
+/vendor
+.git
+.env
+.env.local
+cron/reminder_log.txt
+cron/tes_scheduler.txt
+*.log

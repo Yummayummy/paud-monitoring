@@ -92,8 +92,14 @@ function simpan_foto_aspek_semester(
         return $hasil;
     }
 
-    if (!is_dir($folder)) {
-        mkdir($folder, 0755, true);
+    if (!is_dir($folder) && !@mkdir($folder, 0755, true)) {
+        $hasil['gagal'][] = 'Folder penyimpanan foto tidak dapat dibuat di server (read-only).';
+        return $hasil;
+    }
+
+    if (!is_writable($folder)) {
+        $hasil['gagal'][] = 'Folder penyimpanan foto tidak dapat ditulisi di server (read-only).';
+        return $hasil;
     }
 
     $izin  = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];

@@ -49,6 +49,15 @@ CREATE TABLE IF NOT EXISTS `admin` (
 INSERT INTO `admin` (`id_admin`, `id_user`, `nama_admin`) VALUES
 	(1, 1, 'Administrator PAUD');
 
+-- membuang struktur untuk table paud_monitoring.app_sessions
+CREATE TABLE IF NOT EXISTS `app_sessions` (
+  `id` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `data` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `updated_at` int unsigned NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_app_sessions_updated` (`updated_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- membuang struktur untuk table paud_monitoring.guru
 CREATE TABLE IF NOT EXISTS `guru` (
   `id_guru` int NOT NULL AUTO_INCREMENT,

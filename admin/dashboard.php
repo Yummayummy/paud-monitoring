@@ -422,7 +422,7 @@ include '../templates/header.php';
                 </div>
             </div>
 
-            <a href="/paud-monitoring/admin/parenting/index.php"
+            <a href="<?= htmlspecialchars(app_url('admin/parenting/index.php')); ?>"
                class="link-see-all">
                 Lihat Semua <i class="bi bi-arrow-right"></i>
             </a>

@@ -31,8 +31,14 @@ function simpan_foto_kegiatan($conn, $id_kegiatan, $folder, $namaInput = 'foto')
         return $hasil;
     }
 
-    if (!is_dir($folder)) {
-        mkdir($folder, 0755, true);
+    if (!is_dir($folder) && !@mkdir($folder, 0755, true)) {
+        $hasil['gagal'][] = 'Folder penyimpanan foto tidak dapat dibuat di server (read-only).';
+        return $hasil;
+    }
+
+    if (!is_writable($folder)) {
+        $hasil['gagal'][] = 'Folder penyimpanan foto tidak dapat ditulisi di server (read-only).';
+        return $hasil;
     }
 
     // Hanya format gambar yang diizinkan (dicek dari isi file, bukan nama)
