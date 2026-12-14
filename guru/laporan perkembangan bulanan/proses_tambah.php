@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Jakarta');
 
 /* ==========================================================
    PROSES TAMBAH LAPORAN PERKEMBANGAN BULANAN
-   Satu kali submit menyimpan 4 aspek dalam 1 transaksi.
+   Satu kali submit menyimpan 6 aspek dalam 1 transaksi.
 ========================================================== */
 
 /* Hanya menerima POST */
@@ -77,6 +77,8 @@ $daftarAspek = [
     'motorik'          => 'Motorik',
     'sosial emosional' => 'Sosial Emosional',
     'agama'            => 'Agama',
+    'bahasa'           => 'Bahasa',
+    'seni'             => 'Seni',
 ];
 
 $daftarCapaian = [

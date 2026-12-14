@@ -9,6 +9,8 @@ $infoAspek = [
     'motorik'          => ['Motorik', 'bi-person-walking', '#ea580c', '#fff0e3'],
     'sosial emosional' => ['Sosial Emosional', 'bi-emoji-smile', '#db2777', '#fdeaf3'],
     'agama'            => ['Agama', 'bi-stars', '#0d9488', '#e0f7f3'],
+    'bahasa'           => ['Bahasa', 'bi-chat-dots', '#7c3aed', '#f1eaff'],
+    'seni'             => ['Seni', 'bi-palette', '#ca8a04', '#fef6d8'],
 ];
 $infoCapaian = ['BB'=>'Belum Berkembang', 'MB'=>'Mulai Berkembang', 'BSH'=>'Berkembang Sesuai Harapan', 'BSB'=>'Berkembang Sangat Baik'];
 $warna = ['BB'=>['#dc2626','#fee2e2'], 'MB'=>['#d97706','#fef3c7'], 'BSH'=>['#2563eb','#dbeafe'], 'BSB'=>['#16a34a','#dcfce7']];

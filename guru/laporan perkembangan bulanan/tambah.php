@@ -1,4 +1,3 @@
-
 <?php
 
 include '../../config/auth.php';
@@ -115,6 +114,18 @@ $daftarAspekForm = [
         'bi-stars',
         '#0d9488',
         '#d5f5f0'
+    ],
+    'bahasa' => [
+        'Bahasa',
+        'bi-chat-dots',
+        '#7c3aed',
+        '#ede4ff'
+    ],
+    'seni' => [
+        'Seni',
+        'bi-palette',
+        '#ca8a04',
+        '#fef3c7'
     ]
 ];
 

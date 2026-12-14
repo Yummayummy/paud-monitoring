@@ -53,7 +53,7 @@ function kembali(int $idSiswa, string $periode, string $status): void
 }
 
 $noBulan = array_search($bulan, $daftarBulan, true);
-$daftarSlug = ['kognitif', 'motorik', 'sosial_emosional', 'agama'];
+$daftarSlug = ['kognitif', 'motorik', 'sosial_emosional', 'agama', 'bahasa', 'seni'];
 
 if (!$noBulan || $tahun < 2000 || !in_array($semester, ['Semester 1', 'Semester 2'], true)) {
     kembali($idSiswa, $periodeLama, 'gagal');

@@ -93,7 +93,9 @@ $daftarAspekForm = [
     'kognitif'         => ['Kognitif', 'bi-lightbulb', '#2563eb', '#e0ecff'],
     'motorik'          => ['Motorik', 'bi-person-walking', '#ea580c', '#ffe9d6'],
     'sosial emosional' => ['Sosial Emosional', 'bi-emoji-smile', '#db2777', '#fde2ef'],
-    'agama'            => ['Agama', 'bi-stars', '#0d9488', '#d5f5f0']
+    'agama'            => ['Agama', 'bi-stars', '#0d9488', '#d5f5f0'],
+    'bahasa'           => ['Bahasa', 'bi-chat-dots', '#7c3aed', '#ede4ff'],
+    'seni'             => ['Seni', 'bi-palette', '#ca8a04', '#fef3c7']
 ];
 
 $daftarCapaianForm = [

@@ -11,7 +11,6 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 date_default_timezone_set('Asia/Jakarta');
-
 function redirect_evaluasi($idSiswa, $semester, $tahun, $status)
 {
     $params = [
