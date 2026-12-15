@@ -35,6 +35,12 @@ if (
     exit;
 }
 
+function gagalEdit($id, $kode)
+{
+    header('Location: edit.php?id=' . (int)$id . '&error=' . urlencode($kode));
+    exit;
+}
+
 /* =========================
    AMBIL INPUT
 ========================= */
@@ -44,12 +50,9 @@ $nis           = trim($_POST['nis'] ?? '');
 $tempat_lahir  = trim($_POST['tempat_lahir'] ?? '');
 $tanggal_lahir = trim($_POST['tanggal_lahir'] ?? '');
 $jenis_kelamin = trim($_POST['jenis_kelamin'] ?? '');
-
-function gagalEdit($id, $kode)
-{
-    header('Location: edit.php?id=' . (int)$id . '&error=' . urlencode($kode));
-    exit;
-}
+$tahun_masuk   = trim($_POST['tahun_masuk'] ?? '');
+$status_siswa  = trim($_POST['status_siswa'] ?? '');
+$tahun_lulus   = trim($_POST['tahun_lulus'] ?? '');
 
 /* =========================
    VALIDASI INPUT
@@ -58,7 +61,9 @@ function gagalEdit($id, $kode)
 if (
     $nama_siswa === '' ||
     $nis === '' ||
-    !in_array($jenis_kelamin, ['Laki-laki', 'Perempuan'], true)
+    $tahun_masuk === '' ||
+    !in_array($jenis_kelamin, ['Laki-laki', 'Perempuan'], true) ||
+    !in_array($status_siswa, ['Aktif', 'Lulus'], true)
 ) {
     gagalEdit($id_siswa, 'kosong');
 }
@@ -85,6 +90,33 @@ if ($tanggal_lahir === '') {
     ) {
         gagalEdit($id_siswa, 'gagal');
     }
+}
+
+/* =========================
+   VALIDASI TAHUN MASUK & LULUS
+========================= */
+
+$tahun_masuk = filter_var($tahun_masuk, FILTER_VALIDATE_INT);
+
+if ($tahun_masuk === false || $tahun_masuk < 2014 || $tahun_masuk > 2100) {
+    gagalEdit($id_siswa, 'rentang');
+}
+
+if ($status_siswa === 'Lulus') {
+
+    $tahun_lulus = filter_var($tahun_lulus, FILTER_VALIDATE_INT);
+
+    if ($tahun_lulus === false || $tahun_lulus < 2014 || $tahun_lulus > 2100) {
+        gagalEdit($id_siswa, 'rentang');
+    }
+
+    if ($tahun_lulus < $tahun_masuk) {
+        gagalEdit($id_siswa, 'tahun');
+    }
+
+} else {
+    // Siswa aktif belum punya tahun lulus
+    $tahun_lulus = null;
 }
 
 /* =========================
@@ -132,26 +164,32 @@ try {
         gagalEdit($id_siswa, 'nis');
     }
 
-    // Update hanya kolom yang benar-benar tersedia
+    // Update semua kolom, termasuk tahun masuk, status, dan tahun lulus
     $upd = mysqli_prepare($conn, "
         UPDATE siswa
         SET
-            nama_siswa = ?,
-            nis = ?,
-            tempat_lahir = ?,
+            nama_siswa    = ?,
+            nis           = ?,
+            tempat_lahir  = ?,
             tanggal_lahir = ?,
-            jenis_kelamin = ?
+            jenis_kelamin = ?,
+            tahun_masuk   = ?,
+            status_siswa  = ?,
+            tahun_lulus   = ?
         WHERE id_siswa = ?
     ");
 
     mysqli_stmt_bind_param(
         $upd,
-        'sssssi',
+        'sssssisii',
         $nama_siswa,
         $nis,
         $tempat_lahir,
         $tanggal_lahir,
         $jenis_kelamin,
+        $tahun_masuk,
+        $status_siswa,
+        $tahun_lulus,
         $id_siswa
     );
 
