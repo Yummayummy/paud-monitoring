@@ -44,6 +44,8 @@ $daftarAspek    = [
     'motorik'          => 'Motorik',
     'sosial emosional' => 'Sosial Emosional',
     'agama'            => 'Agama',
+    'seni'             => 'Seni',
+    'bahasa'           => 'Bahasa',
 ];
 
 $idSiswa  = filter_var($_POST['id_siswa'] ?? null, FILTER_VALIDATE_INT);
