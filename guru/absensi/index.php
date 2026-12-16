@@ -424,6 +424,46 @@ include '../../templates/header.php';
     border:2px solid #000;
 }
 
+/* Modal hapus */
+
+.hapus-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+}
+
+.hapus-overlay.show{
+    display:flex;
+}
+
+.hapus-box{
+    background:#fff;
+    width:100%;
+    max-width:420px;
+    padding:24px;
+    text-align:center;
+    border:2px solid #000;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.hapus-icon{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:#fdecec;
+    color:#dc3545;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
 </style>
 
 <?php include '../../templates/navbar.php'; ?>
@@ -610,6 +650,15 @@ include '../../templates/header.php';
 
                         $label = $labelStatus[$status] ?? 'Tidak diketahui';
                         $warna = $warnaStatus[$status] ?? 'bg-secondary';
+
+                        $tanggalValid = (
+                            !empty($data['tanggal']) &&
+                            $data['tanggal'] !== '0000-00-00'
+                        );
+
+                        $tanggalTampil = $tanggalValid
+                            ? date('d M Y', strtotime($data['tanggal']))
+                            : '-';
                         ?>
 
                         <tr>
@@ -617,11 +666,8 @@ include '../../templates/header.php';
                             <td class="text-muted">
 
                                 <?php
-                                if (
-                                    !empty($data['tanggal']) &&
-                                    $data['tanggal'] !== '0000-00-00'
-                                ) {
-                                    echo date('d M Y', strtotime($data['tanggal']));
+                                if ($tanggalValid) {
+                                    echo $tanggalTampil;
                                 } else {
                                     echo '<span class="text-danger">Tanggal tidak valid</span>';
                                 }
@@ -652,11 +698,13 @@ include '../../templates/header.php';
                                         Edit
                                     </a>
 
-                                    <a href="hapus.php?id=<?= (int) $data['id_absensi']; ?>"
-                                        class="btn btn-sm btn-danger"
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                    <button type="button"
+                                        class="btn btn-sm btn-danger btn-hapus"
+                                        data-id="<?= (int) $data['id_absensi']; ?>"
+                                        data-nama="<?= htmlspecialchars($data['nama_siswa'] ?? '-'); ?>"
+                                        data-tanggal="<?= htmlspecialchars($tanggalTampil); ?>">
                                         Hapus
-                                    </a>
+                                    </button>
 
                                 </div>
 
@@ -687,5 +735,73 @@ include '../../templates/header.php';
     </div>
 
 </div>
+
+<!-- MODAL KONFIRMASI HAPUS -->
+
+<div id="modalHapus" class="hapus-overlay" aria-hidden="true">
+    <div class="hapus-box" role="dialog" aria-modal="true" aria-labelledby="modalHapusLabel">
+
+        <div class="hapus-icon mx-auto mb-3">
+            <i class="bi bi-trash3"></i>
+        </div>
+
+        <h5 class="fw-bold mb-2" id="modalHapusLabel">Hapus Data Absensi?</h5>
+
+        <p class="text-muted mb-1" style="font-size:14px;">
+            Data absensi
+            <strong id="hapusNama">-</strong>
+            pada tanggal
+            <strong id="hapusTanggal">-</strong>
+            akan dihapus permanen.
+        </p>
+
+        <p class="text-danger small mb-4">Tindakan ini tidak dapat dibatalkan.</p>
+
+        <div class="d-flex gap-2 justify-content-center">
+            <button type="button" id="hapusBatal" class="btn btn-outline-secondary px-4">
+                Batal
+            </button>
+            <a href="#" id="hapusLink" class="btn btn-danger px-4">
+                Ya, Hapus
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    var overlay = document.getElementById('modalHapus');
+
+    function tutup() {
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    // Buka pop up saat tombol Hapus diklik
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn-hapus');
+        if (!btn) return;
+
+        document.getElementById('hapusNama').textContent    = btn.getAttribute('data-nama');
+        document.getElementById('hapusTanggal').textContent = btn.getAttribute('data-tanggal');
+        document.getElementById('hapusLink').href           = 'hapus.php?id=' + btn.getAttribute('data-id');
+
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden', 'false');
+    });
+
+    // Tutup: tombol Batal, klik area gelap, atau tombol Esc
+    document.getElementById('hapusBatal').addEventListener('click', tutup);
+
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) tutup();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') tutup();
+    });
+})();
+</script>
 
 <?php include '../../templates/footer.php'; ?>
